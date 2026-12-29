@@ -1,0 +1,105 @@
+{
+  "day": "2026-12-11",
+  "checked": "2026-12-13",
+  "notes": [
+    [
+      "2026-11-02",
+      "北京市政府转载 · 央行操作机制",
+      "https://www.beijing.gov.cn/ywdt/zybwdt/202611/t20261102_4928131.html"
+    ],
+    [
+      "2026-12-07",
+      "新华财经 · 货币市场日报",
+      "https://www.cnfin.com/yw-lb/detail/20261207/4505710_1.html"
+    ],
+    [
+      "2026-12-08",
+      "新华财经 · 货币市场日报",
+      "https://www.cnfin.com/hg-lb/detail/20261208/4506299_1.html"
+    ],
+    [
+      "2026-12-09",
+      "新华财经 · 货币市场日报",
+      "https://www.cnfin.com/hg-lb/detail/20261209/4506841_1.html"
+    ],
+    [
+      "2026-12-10",
+      "新华财经 · 货币市场日报",
+      "https://www.cnfin.com/yw-lb/detail/20261210/4507406_1.html"
+    ],
+    [
+      "2026-12-11",
+      "新华财经 · 货币市场日报",
+      "https://m.cnfin.com/yw-lb/zixun/20261211/4508087_1.html"
+    ],
+    [
+      "2026-12-11",
+      "观点网 · CNH HIBOR",
+      "https://wap.stockstar.com/detail/IG2026121100018859"
+    ],
+    [
+      "2026-12-12",
+      "东方财富 · 纽约尾盘 USD/CNH",
+      "https://finance.eastmoney.com/a/202612123953951173.html"
+    ],
+    [
+      "2026-12-13",
+      "红利谷 · 前十大流通股东样本（二手统计）",
+      "https://hongligu.com/national-team/environment"
+    ],
+    [
+      "2026-12-11",
+      "大波浪 · IF 到期日和报价复核",
+      "https://www.yyqyx.com/futures-basis"
+    ],
+    [
+      "2026-12-11",
+      "财政部 · 国债曲线复核",
+      "https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=cn_ZH&nameType=1"
+    ],
+    [
+      "2026-12-11",
+      "美国财政部 · 10Y 日终复核",
+      "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+    ]
+  ],
+  "money": {
+    "anchor": "隔夜逆回购",
+    "rate": 1.25,
+    "dr001": [
+      1.2543,
+      1.2515,
+      1.2467,
+      1.2472,
+      1.2483
+    ],
+    "dr007": [
+      1.281,
+      1.2745,
+      1.2685,
+      1.2788,
+      1.2731
+    ],
+    "net": 115,
+    "cd": 1.3875
+  },
+  "offshore": {
+    "usdcnh": 6.6856,
+    "points": 25,
+    "overnight": 1.35727,
+    "week": 1.42758
+  },
+  "holding": {
+    "period": "2026-09-30",
+    "disclosed": "2026-10-24 至 10-31",
+    "stocks": 34,
+    "records": 48,
+    "unchanged": 48
+  },
+  "expiry": {
+    "IF2612": "2026-12-18",
+    "IF2701": "2027-01-15",
+    "IF2703": "2027-03-19",
+    "IF2706": "2027-06-18"
+  }
+}

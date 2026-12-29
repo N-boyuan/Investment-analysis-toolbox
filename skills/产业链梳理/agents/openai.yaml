@@ -1,0 +1,4 @@
+interface:
+  display_name: "产业链分析"
+  short_description: "核实产业链映射标的，分析瓶颈、利润归属、业绩弹性与预期差"
+  default_prompt: "使用 $a-share-industry-chain 研究 AI 服务器与高速 PCB，按代码汇总相关 A 股，比较供需、利润弹性、预期与证伪条件，附原始披露。"

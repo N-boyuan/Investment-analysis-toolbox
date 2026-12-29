@@ -1,0 +1,8 @@
+duckdb==2.0.1
+lightgbm==4.7.0
+numpy==2.5.1
+pandas==3.0.5
+scipy==1.18.1
+narwhals==2.31.0
+baostock==0.9.3
+xlrd==2.0.2

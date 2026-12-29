@@ -1,0 +1,28 @@
+{
+  "id": "steady",
+  "name": "稳健分批",
+  "version": "v1",
+  "description": "动态选股，盈利达标后根据强弱分批止盈。",
+  "cap": null,
+  "exit": "confirm",
+  "flags": [
+    "confirm",
+    "guard",
+    "mood",
+    "third",
+    "trail"
+  ],
+  "baseline": {
+    "first": "2025-12-26",
+    "last": "2026-11-26",
+    "asof": "2026-12-25",
+    "cost": 0.001,
+    "closed": 2220,
+    "win": 0.801351351,
+    "payoff": 0.480374953,
+    "total": 0.109476313,
+    "dd": -0.038248465,
+    "sharpe": 1.9512101
+  },
+  "source": "v72"
+}

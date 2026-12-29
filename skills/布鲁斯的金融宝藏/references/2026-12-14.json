@@ -1,0 +1,38 @@
+{
+  "day": "2026-12-14",
+  "checked": "2026-12-14",
+  "notes": [
+    ["2026-12-14", "东方财富 · 三大指数收盘复核", "https://finance.eastmoney.com/a/202612143954652671.html"],
+    ["2026-12-14", "东方财富 Choice · 分单净额复核", "https://finance.eastmoney.com/a/202612143954664243.html"],
+    ["2026-12-12", "证券时报 · 12 月 11 日收市后指数样本调整生效", "https://stcn.com/article/detail/4378478.html"],
+    ["2026-12-08", "新华财经 · 货币市场日报", "https://www.cnfin.com/hg-lb/detail/20261208/4506299_1.html"],
+    ["2026-12-09", "新华财经 · 货币市场日报", "https://www.cnfin.com/hg-lb/detail/20261209/4506841_1.html"],
+    ["2026-12-10", "新华财经 · 货币市场日报", "https://www.cnfin.com/yw-lb/detail/20261210/4507406_1.html"],
+    ["2026-12-11", "新华财经 · 货币市场日报", "https://m.cnfin.com/yw-lb/zixun/20261211/4508087_1.html"],
+    ["2026-12-14", "新华财经 · 货币市场日报", "https://www.cnfin.com/hb-lb/detail/20261214/4508804_1.html"],
+    ["2026-12-14", "格隆汇 · CNH HIBOR 隔夜 1.40909%，一周 1.42455%（纽约尚未收盘）", "https://www.gelonghui.com/live/2808944"],
+    ["2026-10-31", "红利谷 · 三季报前十大流通股东样本（披露截止日）", "https://hongligu.com/national-team/environment"],
+    ["2026-12-11", "大波浪 · 仅核对 IF 合约到期日", "https://www.yyqyx.com/futures-basis"]
+  ],
+  "money": {
+    "anchor": "隔夜逆回购",
+    "rate": 1.25,
+    "dr001": [1.2515, 1.2467, 1.2472, 1.2483, 1.2464],
+    "dr007": [1.2745, 1.2685, 1.2788, 1.2731, 1.2870],
+    "net": 630,
+    "cd": 1.3875
+  },
+  "holding": {
+    "period": "2026-09-30",
+    "disclosed": "2026-10-24 至 10-31",
+    "stocks": 34,
+    "records": 48,
+    "unchanged": 48
+  },
+  "expiry": {
+    "IF2612": "2026-12-18",
+    "IF2701": "2027-01-15",
+    "IF2703": "2027-03-19",
+    "IF2706": "2027-06-18"
+  }
+}

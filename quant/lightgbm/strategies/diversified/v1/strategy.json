@@ -1,0 +1,25 @@
+{
+  "id": "diversified",
+  "name": "动态分散",
+  "version": "v1",
+  "description": "动态选股，按续持收益和三日风险逐日判断整笔退出。",
+  "cap": null,
+  "exit": "daily",
+  "flags": [
+    "guard",
+    "mood"
+  ],
+  "baseline": {
+    "first": "2025-12-26",
+    "last": "2026-11-26",
+    "asof": "2026-12-25",
+    "cost": 0.001,
+    "closed": 2009,
+    "win": 0.573419612,
+    "payoff": 1.67842872,
+    "total": 0.183692681,
+    "dd": -0.0487636599,
+    "sharpe": 2.66154093
+  },
+  "source": "v73"
+}

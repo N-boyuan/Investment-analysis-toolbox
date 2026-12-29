@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日 K 选股 · 组合验证</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.68 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6f7;color:#173045;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:24px 26px 64px}
+header,.line,nav,#keys{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+header,.line{justify-content:space-between}header{padding:4px 0 15px;border-bottom:1px solid #d0dfe1;color:#366c70;font-weight:650}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.36;margin:28px 0 12px}h2{font-size:20px;margin:0}p,time{color:#4c6375;margin:10px 0 0}time{margin:0;font-size:14px}
+section,.stats{padding:22px 24px;background:white;border:1px solid #e0e6e8;border-radius:15px;margin-top:17px}
+nav{margin-top:24px;gap:6px}button{font:inherit;font-size:14px;background:#fff;border:1px solid #d9e2e7;cursor:pointer;padding:7px 13px;color:inherit;border-radius:9px}
+nav button[aria-pressed=true]{background:#17495b;color:white;border-color:#17495b}
+.lead{max-width:960px;font-size:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;background:#143647;color:white;border:none}
+.stats span{font-size:14px;color:#c4dce6}.stats b{display:block;font-size:clamp(21px,3vw,30px)}
+.stats small{color:#d0e2e6}.stats div:first-child b{color:#8cebdc}
+.scroll{overflow:auto;margin-top:14px}table{font-size:14px;width:100%;white-space:nowrap;border-collapse:collapse}td,th{padding:10px;text-align:right;border-bottom:1px solid #e6eeef}
+th{background:#eef4f6;font-weight:550;color:#466374}td:first-child,th:first-child{text-align:left}
+tr.mark td{background:#e9f8f5;color:#075e59;font-weight:600}a{color:#006860;text-underline-offset:4px}
+canvas{display:block;width:100%;height:310px;touch-action:pan-y}
+#keys{gap:8px;margin:14px 0}#keys button{border-radius:7px;padding:5px 10px;font-size:13px}
+#keys button[aria-pressed=false]{opacity:.5;text-decoration:line-through}#keys b{display:inline-block;text-align:right;min-width:62px}
+i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}#files{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:10px}
+summary{cursor:pointer;font-size:17px;font-weight:600}.note{background:#fff6e5;color:#795317;padding:12px 16px;border-radius:8px}
+@media(max-width:720px){main{padding:15px 12px 40px}section,.stats{padding:16px 13px}.stats{grid-template-columns:1fr 1fr;gap:14px 10px}
+.stats span,.stats small,header,#keys button{font-size:12px}#keys{gap:6px}#keys button{padding:5px}#keys b{min-width:50px}
+canvas{height:250px}td,th{padding:9px 6px;font-size:13px}nav button{padding:7px 10px}.lead{font-size:15px}}
+</style></head>
+<body><main>
+<header><span>沪深 A 股　 /　 组合验证</span><a href="../report.html">原始回测 ↗</a></header>
+<h1>择时和分批调仓，效果有多大？</h1>
+<p class="lead" id="first"></p>
+<nav><button data-part="primary">主回测期</button><button data-part="early">较早回放期</button><time id="interval"></time></nav>
+<div class="stats" id="stats"></div>
+<section>
+<div class="line"><h2>累计净收益</h2><time id="cursor"></time></div>
+<div id="keys"></div><canvas aria-label="各策略扣除交易费用后的累计收益率"></canvas>
+<p>点图例显示或隐藏曲线，移动指针查看同日收益。每个组合分为五份等额本金，每天轮换一份，每份持有五个交易日。未启用的资金和空仓部分不计利息。</p>
+<p id="warning" class="note"></p>
+</section>
+<section><h2>选股与仓位分别带来了什么？</h2>
+<p>每行用同一份选股名单。固定仓位按各份资金在整段时间内的平均目标仓位计算，只用于事后归因。择时与固定仓位的差额可以帮助判断降低平均仓位之外的影响。</p>
+<div id="methods"></div><p id="counts"></p>
+<details><summary>查看全部账户的仓位与成交统计</summary><div id="audit"></div></details>
+</section>
+<section><h2>改变首次买入日</h2><p>五份资金依次启动，以下分别展示每一份最终的净收益。它们共享多数交易日，不能视作五次独立试验。</p><div id="phases"></div><p id="spread"></p>
+</section>
+<section><h2>提高交易成本</h2><div id="cost"></div>
+<p>固定择时与选股规则，分别按买卖单边 0%、0.1% 和 0.2% 重跑。连续入选同样按先卖再买计费，未模拟冲击成本和最小佣金。</p></section>
+<section><h2>模型是否更擅长排除弱股？</h2>
+<p>将每天的 200 只股票按分数从高到低分成十组。表中是每组 T+1 至 T+6 可成交样本的平均毛收益。区间重叠，这些均值不能当作组合净值。</p>
+<div id="deciles"></div><p id="rejected"></p></section>
+<section><h2>复核说明</h2>
+<p><b>数据隔离</b>　主回测沿用分界日 2025-12-30 之前的模型。较早回放单独训练，最后标签于 2025-09-09 兑现，首个信号为 09-10，结束于 12-29。Kronos 使用同一冻结权重，单独拟合本地排序层。两段股票池每日重选，均为近 20 日平均成交额前 200 只合格沪深股票。</p>
+<p><b>仓位</b>　用沪深有效非 ST 股票当日等权平均收益构造累计净值。收盘净值高于 20 日均线给 50%，最近五日上涨比例均值超过一半再给 50%。只调整当次轮换的资金，尚未到期的四份继续持有。</p>
+<p><b>选股</b>　Kronos 取前十名。四模型平均名次对四份当日排名等权。排弱方案先剔除 AlphaGen、HIST、MASTER 中至少两个排在最后 20% 的股票，再取 Kronos 前十名。同池等权持有全部 200 只。</p>
+<p><b>账户</b>　信号在收盘后产生，次日开盘成交，五个交易日后开盘卖出。停牌或涨停不买，停牌或跌停延迟卖出。未卖出的持仓按收盘估值并占用风险额度。收益通过参考前收衔接除权，回撤按日收盘计算，允许零股。</p>
+<p><b>解释边界</b>　主回测已经用于发现问题，较早回放也属于历史复盘，结果仍需用未观察过的新交易日验证。研究范围不含全市场扩展评分。</p>
+<div id="files"></div></section>
+</main>
+<script>
+const data=__EXPERIMENT_DATA__;
+const $=id=>document.getElementById(id), pct=x=>(x>0?'+':'')+(x*100).toFixed(2)+'%', pp=x=>(x>0?'+':'')+(x*100).toFixed(2);
+const names={pool:'同池等权',kronos:'Kronos',blend:'四模型平均名次',guard:'Kronos 排弱'};
+const suffix={full:'满仓',timed:'择时',matched:'固定仓位'};
+const label=k=>names[k.split('_')[0]]+' · '+suffix[k.split('_')[1]];
+const colors=['#008275','#c37228','#3252ac','#75838b','#a04888','#513596'];
+const hidden=new Set(['blend_timed','guard_timed']);
+let view='primary';
+function table(id,titles,rows){
+ $(id).innerHTML='<div class="scroll"><table><thead><tr>'+titles.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(r=>'<tr class="'+(r[0].startsWith('Kronos · 择时')||r[0]==='Kronos'?'mark':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function draw(at){
+ const c=document.querySelector('canvas'),w=c.clientWidth,h=c.clientHeight,d=data[view],last=d.dates.length-1;
+ const ratio=window.devicePixelRatio||1;c.width=w*ratio;c.height=h*ratio;
+ const pen=c.getContext('2d');pen.scale(ratio,ratio);
+ if(at===undefined)at=last;
+ const all=Object.values(d.curves).flat(),step=Math.max(...all)-Math.min(...all)>.45 ? .1 : .05;
+ const low=Math.floor(Math.min(1,...all)/step)*step,high=Math.ceil(Math.max(1.01,...all)/step)*step;
+ const x=i=>46+i*(w-62)/last,y=z=>14+(high-z)*(h-46)/(high-low);
+ pen.font='12px system-ui';pen.fillStyle='#526874';pen.textAlign='right';
+ for(let t=low;t<high+.0001;t+=step){
+  pen.fillText(Math.round(100*(t-1))+'%',38,y(t)+4);
+  pen.strokeStyle=Math.abs(t-1)<.0001?'#9eb4bd':'#e8edef';pen.beginPath();pen.moveTo(46,y(t));pen.lineTo(w-16,y(t));pen.stroke();
+ }
+ const ticks=w<570?3:7;
+ for(let i=0;i<=ticks;i++){
+  const j=Math.round(i*last/ticks);pen.textAlign=i===0?'left':i===ticks?'right':'center';pen.fillText(d.dates[j].slice(5),x(j),h-8);
+ }
+ $('cursor').textContent=d.dates[at];pen.beginPath();pen.strokeStyle='#b8c8cf';pen.moveTo(x(at),14);pen.lineTo(x(at),h-32);pen.stroke();
+ Object.entries(d.curves).forEach(([id,vals],j)=>{
+  $(id).textContent=pct(vals[at]-1);if(hidden.has(id))return;
+  pen.strokeStyle=pen.fillStyle=colors[j];pen.lineWidth=j===0?2.6:1.65;pen.beginPath();
+  pen.setLineDash(j===3?[4,4]:[]);vals.forEach((v,i)=>pen.lineTo(x(i),y(v)));pen.stroke();
+  pen.beginPath();pen.arc(x(at),y(vals[at]),3,0,Math.PI*2);pen.fill();
+ });
+}
+function render(k){
+ view=k;const d=data[k],m=d.meta,s=d.summary,t=s.kronos_timed,f=s.kronos_full,a=s.kronos_matched;
+ document.querySelectorAll('nav button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.part===k)));
+ $('interval').textContent=m.first+' 至 '+m.end+'　·　'+m.days+' 个信号日';
+ $('stats').innerHTML=[['Kronos 择时净收益',pct(t.total),'满仓 '+pct(f.total)],['最大回撤',pct(t.drawdown),'满仓 '+pct(f.drawdown)],
+ ['相对固定仓位 / 百分点',pp(t.total-a.total),'固定仓位 '+pct(a.total)],['平均实际仓位',(t.exposure*100).toFixed(2)+'%','按每日收盘统计']].map(v=>'<div><span>'+v[0]+'</span><b>'+v[1]+'</b><small>'+v[2]+'</small></div>').join('');
+ $('keys').innerHTML=Object.keys(d.curves).map((id,j)=>'<button aria-pressed="'+!hidden.has(id)+'"><i style="background:'+colors[j]+'"></i>'+label(id)+' <b id="'+id+'"></b></button>').join('');
+ $('keys').querySelectorAll('button').forEach(el=>el.onclick=()=>{const id=el.querySelector('b').id;
+ if(hidden.has(id))hidden.delete(id);else if(hidden.size<5)hidden.add(id);el.setAttribute('aria-pressed',String(!hidden.has(id)));draw()});
+ table('methods',['选股方案','满仓','固定仓位','择时','择时减固定 / 百分点','择时最大回撤'],Object.keys(names).map(id=>{
+   const a=s[id+'_timed'],b=s[id+'_matched'];return [names[id],pct(s[id+'_full'].total),pct(b.total),pct(a.total),pp(a.total-b.total),pct(a.drawdown)];
+ }));
+ $('counts').textContent='每份资金到期时，新仓预算为 100% 的信号有 '+m.full+' 次，50% 有 '+(m.days-m.full-m.cash)+' 次，0% 有 '+m.cash+' 次。';
+ table('audit',['组合','平均实际仓位','最大回撤','平仓笔数','未成交买入','延迟卖出','期末未平'],Object.entries(s).map(([id,v])=>[label(id),(100*v.exposure).toFixed(2)+'%',pct(v.drawdown),v.closed,v.blocked,v.delayed,v.pending]));
+ const series=id=>d.shifts.data[d.shifts.index.indexOf(id)],p=series('kronos_timed');
+ table('phases',['组合',...d.dates.slice(1,6).map(v=>v.slice(5))],['kronos_full','kronos_matched','kronos_timed','guard_timed','blend_timed'].map(id=>[label(id),...series(id).map(pct)]));
+ $('spread').textContent='Kronos 择时的五份资金中，'+p.filter(v=>v>0).length+' 份盈利，'+p.filter((v,i)=>v>series('kronos_matched')[i]).length+' 份超过各自的固定仓位对照。';
+ const costs=id=>d.costs.filter(v=>v.strategy===id).map(v=>pct(v.total));
+ table('cost',['组合','无成本','单边 0.1%','单边 0.2%'],['kronos_timed','guard_timed','blend_timed'].map(id=>[label(id),...costs(id)]));
+ $('warning').textContent='把单边成本从 0.1% 提高至 0.2%，Kronos 择时收益从 '+pct(t.total)+' 变为 '+costs('kronos_timed')[2]+'。';
+ table('deciles',['模型','前 10%','第 2 组','第 5 组','第 9 组','末 10%'],d.groups.map(g=>[g.model,...[g.g1,g.g2,g.g5,g.g9,g.g10].map(pct)]));
+ $('rejected').textContent='平均每天剔除 '+m.excluded.toFixed(1)+' 只。'+m.days+' 个信号日中有 '+m.changed+' 天的前十名单发生变化。';
+ $('files').innerHTML=Object.entries({'summary.csv':'完整汇总','nav.csv':'日净值与仓位','signals.csv':'择时信号','kronos_timed_trades.csv':'择时成交','offsets.csv':'分批明细','deciles.csv':'完整分组','costs.csv':'费用测试'}).map(([file,name])=>'<a href="'+k+'/'+file+'">'+name+'</a>').join('');
+ draw();
+}
+const compare=d=>pp(d.summary.kronos_timed.total-d.summary.kronos_matched.total);
+$('first').textContent='相对平均目标仓位相同的固定配置，Kronos 择时在主回测期的收益差为 '+compare(data.primary)+' 个百分点，在较早回放期为 '+compare(data.early)+' 个百分点。两个时段均为历史验证。';
+document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>render(el.dataset.part));
+const canvas=document.querySelector('canvas');
+canvas.onpointermove=e=>draw(Math.min(data[view].dates.length-1,Math.max(0,Math.round((e.offsetX-46)/(canvas.clientWidth-62)*(data[view].dates.length-1)))));
+canvas.onpointerleave=()=>draw();window.onresize=()=>draw();render('primary');
+</script></body></html>

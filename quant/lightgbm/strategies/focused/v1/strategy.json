@@ -1,0 +1,25 @@
+{
+  "id": "focused",
+  "name": "集中进取",
+  "version": "v1",
+  "description": "每批最多十只，按续持收益和三日风险逐日判断整笔退出。",
+  "cap": 10,
+  "exit": "daily",
+  "flags": [
+    "guard",
+    "mood"
+  ],
+  "baseline": {
+    "first": "2025-12-26",
+    "last": "2026-11-26",
+    "asof": "2026-12-25",
+    "cost": 0.001,
+    "closed": 851,
+    "win": 0.504112808,
+    "payoff": 1.81749755,
+    "total": 0.233968672,
+    "dd": -0.0448880398,
+    "sharpe": 3.03051639
+  },
+  "source": "v73_10"
+}

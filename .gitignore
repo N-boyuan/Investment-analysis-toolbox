@@ -1,0 +1,54 @@
+# Local market data, archives, personal research and generated reports
+/workspace/
+/src/backtests/cache/
+artifacts/
+/website/boards/
+/website/quotes/
+*.duckdb
+*.duckdb.*
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.parquet
+*.npy
+*.npz
+# Frozen strategy packages include checked rolling predictions.
+!/quant/lightgbm/strategies/*/v*/**/rolling.npz
+
+# Python environments, build and test output
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.tox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+node_modules/
+
+# Local configuration, credentials, editor and OS files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+*.swp
+*~

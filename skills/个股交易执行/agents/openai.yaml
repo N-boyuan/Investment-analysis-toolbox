@@ -1,0 +1,4 @@
+interface:
+  display_name: "个股交易执行"
+  short_description: "依据日线价位与量能，为单只沪深股票生成空仓或持仓的条件执行预案"
+  default_prompt: "使用 $a-share-trade-plan 分析 002080 的关键价位和下一交易日的空仓执行条件。"

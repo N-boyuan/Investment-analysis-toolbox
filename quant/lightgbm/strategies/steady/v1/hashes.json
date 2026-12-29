@@ -1,0 +1,16 @@
+{
+  "base_enhanced.txt": "0d944053ba2ba331fa3350fb7240127e5a1d8a8a03dbc73d26d6f10047dd4e15",
+  "base_risk.txt": "5b9a723ae40a192251c4177200a08bbe213b1c9900e90e13eec87384c25b5acb",
+  "dataset.json": "55b5b17f6d2893fb9fde46a490159bf27f5ca1c75b7cadf5915c9bd08044b028",
+  "rolling.npz": "b6cd99c1cbf60c857240458283a5c71d1b1f5e5b233a40ef203001a0f81f5be8",
+  "source.zip": "975980873bd48cf5297e3220fa393998b0ca4dd6562261dfd07b17f59cbb7ab7",
+  "strategy.json": "32cbf097f4576c47d9758d08f95602dd9b8bc73b70ebe310aeb928d253bd1c77",
+  "training.json": "74a5141c4bdcd7603f8a8d4c73b50298fe429f7af10a1330dd9554bdbc368eb1",
+  "path/design.json": "2aa87a2b8e2f1aa9614d26e9dd87d07f191564adec151fcdf6a1dbb93c0ffbb3",
+  "path/model.json": "41acbbf1c1c4cc343c4e2c00e397d070331f00c2abb7bb5f1af7cb97462738b2",
+  "path/net.txt": "c20a565c5a7714655b21b85892983386086f3a164b1d3ab119a6fd4805a69727",
+  "path/rolling.npz": "3d78a4e569f76e5cfed4b72e774d0eb7828dbc046eac1a2c0b7e413a95a88bdf",
+  "path/stage1.json": "eb87507ff0695b516a1c55481a5c46000d353702577b58dd3d61ab3ba6a736b6",
+  "path/stage1.txt": "0ced3abc69fd0831e57c5f694d0994d9577be340011422faefa28332cc2aef2b",
+  "path/win.txt": "d09f324d23d70f25e9b22adaa6c2e64fc2d996c09608b7af3be61fbcb7e21583"
+}

@@ -1,0 +1,2 @@
+# Checksums in hashes.json require byte-for-byte checkout on all platforms.
+quant/lightgbm/strategies/** -text

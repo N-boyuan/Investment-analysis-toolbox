@@ -1,0 +1,4 @@
+interface:
+  display_name: "戴维斯三击分析"
+  short_description: "核查政策、供需与利润兑现，分解股价变化并反推盈利门槛"
+  default_prompt: "使用 $a-share-davis-triple 复盘中船特气，区分当时可见证据和事后结果，反推股价要求的利润。"

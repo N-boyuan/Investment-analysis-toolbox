@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个股财报研究 · 李神奇视频方法整理</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f1ed;color:#172b3b;font:16px/1.8 "Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main,nav{max-width:1000px;margin:auto;padding:0 16px}nav{display:flex;gap:16px;flex-wrap:wrap;padding:18px}nav b{margin-right:auto}a{color:#126f68;margin-right:10px}
+header,article,details{background:white;padding:24px 34px;margin-bottom:14px;border-radius:12px}
+header{background:#133548;color:#eff6f6}header h2,header strong{color:#ffda97}header small{color:#b7d8de}h1,h2{margin:0;line-height:1.5}h1{font-size:36px}h2{font-size:22px;color:#0a665d}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:16px;margin-top:14px;border-top:1px solid #ffffff44;font-size:14px}strong{display:block;font-size:23px}
+small{color:#546973}.scroll{overflow:auto;margin:12px 0}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:15px}
+td,th{text-align:right;padding:8px 9px;border-bottom:1px solid #dde4e4}td:first-child,th:first-child{text-align:left}th,.model{background:#eaf4f2}tbody tr:hover{background:#fff3df}.check{padding:14px;background:#fff5df;border-left:4px solid #cc942b}
+.model{padding:18px;margin:16px 0}input{padding:7px;width:95px;font:inherit;border:1px solid #86aaa7}label{display:inline-block;margin:6px}output{display:block;font-weight:bold;margin:14px 5px}summary{cursor:pointer}section{margin-bottom:38px}
+@media(max-width:690px){header,article,details{padding:18px}.cards{grid-template-columns:1fr 1fr}h2{font-size:19px}nav b{width:100%}input{width:77px}body{font-size:15px}}
+@media print{section{break-before:page}section:first-child{break-before:auto}tr,.model{break-inside:avoid}nav{display:none}*{print-color-adjust:exact}}
+</style><nav><b>个股财报研究　/　李神奇视频方法整理</b>@@NAV@@</nav><main>
+<details><summary>视频方法摘要　·　先拆盈利，再倒算市值</summary>
+<p>从 56 段视频的抽样画面与字幕归纳。先问公司卖什么、靠什么增长，再把累计业绩拆到单季，和去年同季及可比公司对照。随后检查扣非利润、现金回收和存货。最后把估值问题倒过来问，当前市值需要多少利润才能支撑？</p>
+<p>可回看茅台（作品号 7719076643268054307）00:50 的季节性与 02:13 的估算、江波龙（7683793843694701851）01:18 的现金流和寒武纪（7689089209965104411）01:58 的倒算。下方历史中位数与交互测算是本工具的实现选择，视频未规定统一倍数。</p></details>
+@@BODY@@</main>
+<script>
+for(const box of document.querySelectorAll('.model')){
+ const [g,pe]=box.querySelectorAll('input'),out=box.querySelector('output');
+ function calc(){
+ const profit=Number(box.dataset.earn)*(1+g.valueAsNumber/100),cap=profit*pe.valueAsNumber;
+ const price=cap*1e8/Number(box.dataset.shares);
+ out.textContent=(!Number.isFinite(price)||!g.validity.valid||!pe.validity.valid)?'请输入有效的增速和正市盈率。':'假设利润 '+profit.toFixed(2)+' 亿元 × '+pe.value+' 倍 = 情景市值 '+cap.toFixed(2)+' 亿元，情景股价 '+price.toFixed(2)+' 元/股，较收盘价变化 '+((cap/box.dataset.cap-1)*100).toFixed(1)+'%。';
+ }
+ box.oninput=calc;calc();
+}
+</script></html>

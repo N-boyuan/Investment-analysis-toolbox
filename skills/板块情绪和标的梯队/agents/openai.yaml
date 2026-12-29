@@ -1,0 +1,4 @@
+interface:
+  display_name: "板块情绪"
+  short_description: "分析申万三级行业生命周期、参与面和主要标的梯队，核查景气证据"
+  default_prompt: "使用 $a-share-sector-sentiment 分析最近完整交易日的板块生命周期，比较主要标的与行业同伴。"
