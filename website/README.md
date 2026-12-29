@@ -116,7 +116,7 @@ python website/update.py --status
 
 ### 定时任务漏跑时手动补更
 
-Windows 下双击 [sync.cmd](sync.cmd)，或在项目根目录执行 `python website/sync.py`。首次使用先安装下方依赖，确认 Git 的 `origin` 指向自己的仓库并有推送权限。正常定时更新不调用此脚本。
+Windows 下双击 [sync.cmd](sync.cmd)，或在项目根目录执行 `python website/sync.py`。首次使用先安装下方依赖，工具箱从 website/publish.json 读取发布仓地址，发布仓内使用自身 origin。请确认有发布仓推送权限。正常定时更新不调用此脚本。
 
 1. 运行本地更新，优先补最近缺少的交易日。指数与全市场截止日不同、测试失败或任一子来源比线上旧时停止推送。附加来源未更新时保留旧值，请核对终端显示的实际日期。
 2. 通过独立的 Git 暂存区，仅将 `website/data.js`、`website/market.js`、`website/boards.js` 推送到 `snapshots`。不提交当前分支、工作区、回测数据库、持仓或源数据。相同内容不产生新提交。并发推送冲突时停止，不强制覆盖。

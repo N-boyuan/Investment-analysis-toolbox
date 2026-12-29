@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   refresh:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.repository == 'N-boyuan/AStock-Monitor' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     concurrency: market-refresh
     permissions:
       contents: write
@@ -89,7 +89,7 @@ jobs:
   publish:
     needs: refresh
     if: >-
-      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      always() && !cancelled() && github.repository == 'N-boyuan/AStock-Monitor' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || needs.refresh.result == 'success' ||
        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
         github.event.workflow_run.event == 'push' &&

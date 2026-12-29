@@ -46,12 +46,21 @@ def snapshot_tree(parent, existing):
         return git("write-tree", env=env).decode().strip()
 
 
+def site_remote():
+    """工具箱的 origin 是私有源码仓。公开发布仓不包含发布清单，直接使用自身 origin。"""
+    config = Path(__file__).with_name("publish.json")
+    if config.is_file():
+        return json.loads(config.read_text(encoding="utf8"))["remote"]
+    return "origin"
+
+
 def main(action, *, validate=None, dry_run=False):
+    remote = site_remote()
     parent = None
     existing = set()
-    if git("ls-remote", "--heads", "origin", REF).strip():
-        depth = ["--depth=1"] if os.environ.get("GITHUB_ACTIONS") == "true" else []
-        git("fetch", "--no-tags", *depth, "origin", REF)
+    if git("ls-remote", "--heads", remote, REF).strip():
+        depth = ["--depth=1"] if remote != "origin" or os.environ.get("GITHUB_ACTIONS") == "true" else []
+        git("fetch", "--no-tags", *depth, remote, REF)
         parent = git("rev-parse", "FETCH_HEAD").decode().strip()
         existing = set(git("ls-tree","-r","--name-only",parent).decode().splitlines())
     if action == "restore":
@@ -88,7 +97,7 @@ def main(action, *, validate=None, dry_run=False):
     identity = [] if validate else ["-c", "user.name=github-actions[bot]", "-c",
                                               "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
     commit = git(*identity, "commit-tree", tree, *args, "-m", "Refresh market snapshots").decode().strip()
-    git("push", "origin", f"{commit}:{REF}")
+    git("push", remote, f"{commit}:{REF}")
     return commit
 
 
